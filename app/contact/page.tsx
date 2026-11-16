@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ContactSection } from "@/components/ContactSection";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -5,7 +6,7 @@ import { getSiteContent } from "@/lib/public-content";
 
 export const instant = false;
 
-export default async function ContactPage() {
+async function ContactPageContent() {
   const content = await getSiteContent();
   return (
     <>
@@ -16,4 +17,8 @@ export default async function ContactPage() {
     <SiteFooter contactInfo={content.contact} description={content.footerDescription} />
     </>
   );
+}
+
+export default function ContactPage() {
+  return <Suspense fallback={null}><ContactPageContent /></Suspense>;
 }

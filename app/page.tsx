@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { AwardsSection } from "@/components/AwardsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { ExpertiseCarousel } from "@/components/ExpertiseCarousel";
@@ -56,7 +57,7 @@ function Hero() {
   );
 }
 
-export default async function Home() {
+async function HomeContent() {
   const content = await getSiteContent();
   return (
     <>
@@ -74,4 +75,8 @@ export default async function Home() {
       <SiteFooter contactInfo={content.contact} description={content.footerDescription} />
     </>
   );
+}
+
+export default function Home() {
+  return <Suspense fallback={null}><HomeContent /></Suspense>;
 }

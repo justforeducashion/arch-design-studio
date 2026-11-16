@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { asc, eq } from "drizzle-orm";
 import { contentItems } from "@/db/schema";
 import { db } from "@/lib/db";
@@ -33,6 +34,12 @@ function fromRow<T>(row: Entry | undefined, fallback: T): T {
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
+  await connection();
+
+  if (!db && process.env.NODE_ENV === "production") {
+    throw new Error("DATABASE_URL is required to serve production site content.");
+  }
+
   let rows: Entry[] = [];
   let databaseAvailable = !db;
   try {
@@ -42,7 +49,9 @@ export async function getSiteContent(): Promise<SiteContent> {
     }
   } catch {
     databaseAvailable = false;
-    // The public site continues to render the preserved original content if the database is temporarily unavailable.
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("The production content database is unavailable.");
+    }
   }
   const records = (type: string) => rows.filter((item) => item.type === type);
   const one = (type: string, slug?: string) => records(type).find((item) => !slug || item.slug === slug);
