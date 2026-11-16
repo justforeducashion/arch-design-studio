@@ -1,0 +1,1 @@
+ALTER TABLE "project_images" ADD CONSTRAINT "project_images_media_id_media_assets_id_fk" FOREIGN KEY ("media_id") REFERENCES "public"."media_assets"("id") ON DELETE restrict ON UPDATE no action;

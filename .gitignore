@@ -23,6 +23,28 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
+*.credentials
+*.secret
+*.password
+*.token
+*.tfstate
+*api-key*
+*api_key*
+*apikey*
+.aws/
+.ssh/
+.config/gcloud/
+id_rsa*
+id_ed25519*
+.netrc
+.authinfo
+.npmrc
+credentials.json
+*-credentials.json
+*service-account*.json
 
 # debug
 npm-debug.log*
@@ -39,3 +61,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.neon
+
+# Local visual verification artifacts
+/render-check*.png
+/reveal-check*.png

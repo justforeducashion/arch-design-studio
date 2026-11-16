@@ -1,69 +1,77 @@
 import Image from "next/image";
+import { AwardsSection } from "@/components/AwardsSection";
+import { ContactSection } from "@/components/ContactSection";
+import { ExpertiseCarousel } from "@/components/ExpertiseCarousel";
+import { FounderSection } from "@/components/FounderSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { StudioImpactSection } from "@/components/StudioImpactSection";
+import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { getSiteContent } from "@/lib/public-content";
 
-export default function Home() {
+export const instant = false;
+
+function Hero() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <section className="hero" id="home" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow hero-eyebrow" data-reveal="fade-up" data-reveal-trigger="load">Engineering &amp; Architecture</p>
+        <h1 id="hero-title" data-reveal="fade-up" data-reveal-delay="1" data-reveal-trigger="load">
+          <span className="hero-title-line"><span>Engineering</span> <span>Spaces.</span></span>
+          <span className="hero-title-line"><span>Building</span> <span>Communities.</span></span>
+        </h1>
+        <p className="hero-description" data-reveal="fade-up" data-reveal-delay="2" data-reveal-trigger="load">
+          Thoughtful architecture and dependable engineering for the places
+          where people live, work and come together.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects" data-reveal="fade-up" data-reveal-delay="3" data-reveal-trigger="load">
+            Our Projects <span aria-hidden="true">↗</span>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <a className="button button-secondary" href="#services" data-reveal="fade-up" data-reveal-delay="4" data-reveal-trigger="load">Our Services</a>
         </div>
+        <div className="hero-note" data-reveal="fade-up" data-reveal-delay="5" data-reveal-trigger="load"><span /> Design-led. Detail-minded. Built to last.</div>
+      </div>
+      <div className="hero-visual" aria-label="Illustration of a contemporary institutional building" data-reveal="scale" data-reveal-delay="6" data-reveal-trigger="load">
+        <div className="hero-image-frame">
+          <Image
+            className="hero-photo"
+            src="/images/hero-building-photo.png"
+            alt="Contemporary institutional architecture in pale stone and bronze-toned glass"
+            fill
+            preload
+            sizes="(max-width: 820px) 100vw, 52vw"
+          />
+        </div>
+        <div className="hero-image-caption" data-reveal="fade-up" data-reveal-delay="8" data-reveal-trigger="load">
+          <span>01 / 04</span><span>Spaces made with purpose</span>
+        </div>
+        <div className="hero-vertical-label" data-reveal="fade-up" data-reveal-delay="7" data-reveal-trigger="load">ARCHITECTURE · ENGINEERING · CONSTRUCTION</div>
+      </div>
+      <a className="scroll-cue" href="#services" aria-label="Scroll to our expertise" data-reveal="fade-up" data-reveal-delay="5" data-reveal-trigger="load">
+        <span>Scroll to explore</span><span className="scroll-cue-line" />
+      </a>
+    </section>
+  );
+}
+
+export default async function Home() {
+  const content = await getSiteContent();
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <ExpertiseCarousel services={content.expertise} />
+        <FounderSection founder={content.founder} />
+        <AwardsSection award={content.award} />
+        <StudioImpactSection statistics={content.statistics} />
+        <ProjectsSection projects={content.projects} />
+        <WhyChooseUs reasons={content.reasons} />
+        <ContactSection contactInfo={content.contact} />
       </main>
-    </div>
+      <SiteFooter contactInfo={content.contact} description={content.footerDescription} />
+    </>
   );
 }
