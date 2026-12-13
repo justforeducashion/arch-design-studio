@@ -5,7 +5,7 @@ import { contactInfo as defaultContactInfo, getContactAddressLines, getContactLi
 export function SiteFooter({ contactInfo = defaultContactInfo }: { contactInfo?: ContactInfo }) {
   const contactLinks = getContactLinks(contactInfo);
   const contactAddressLines = getContactAddressLines(contactInfo);
-  const visitAddress = [contactInfo.address.street, contactInfo.address.landmark, contactInfo.address.city, contactInfo.address.district, `${contactInfo.address.state} \u2013 ${contactInfo.address.postalCode}`].join(", ");
+  const visitAddress = contactAddressLines.join(", ");
   return (
     <footer className="site-footer">
       <div className="footer-main section-wrap">

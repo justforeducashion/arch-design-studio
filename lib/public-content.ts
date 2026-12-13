@@ -74,13 +74,8 @@ export async function getSiteContent(): Promise<SiteContent> {
   const storedContact = fromRow(contact, defaultContact) as Partial<ContactInfo>;
   const contactData: ContactInfo = {
     ...defaultContact,
-    ...storedContact,
-    studioName: storedContact.studioName || defaultContact.studioName,
-    address: { ...defaultContact.address, ...storedContact.address },
-    businessHours: { ...defaultContact.businessHours, ...storedContact.businessHours },
-    email: storedContact.email === "akbarkhan199602@gmail.com"
-      ? defaultContact.email
-      : storedContact.email || defaultContact.email,
+    googleMapsUrl: storedContact.googleMapsUrl || defaultContact.googleMapsUrl,
+    email: defaultContact.email,
   };
   const founderData = founder ? {
     name: founder.title,

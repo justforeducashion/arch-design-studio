@@ -27,7 +27,7 @@ export function AdminConsole({ authenticated: initialAuth }: { authenticated: bo
   const [editing, setEditing] = useState<Item | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft());
   const [dataText, setDataText] = useState("{}");
-  const [email, setEmail] = useState("mubashshirk7666@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");

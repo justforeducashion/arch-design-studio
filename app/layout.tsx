@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
+import { contactInfo } from "@/data/contact";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
+
+const phoneNumber = `+${contactInfo.countryCallingCode}${contactInfo.phone.replace(/\D/g, "")}`;
+const officeAddress = contactInfo.address;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -18,25 +22,20 @@ const structuredData = {
     {
       "@type": "LocalBusiness",
       "@id": `${SITE_URL}/#business`,
-      name: SITE_NAME,
+      name: contactInfo.studioName,
       url: SITE_URL,
-      telephone: "+919325302315",
-      email: "contact@archdesignstudio.works",
+      telephone: phoneNumber,
+      email: contactInfo.email,
       logo: `${SITE_URL}/images/brand/arch-design-studio-logo.png`,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Wardha Road, in front of Bus Depot",
-        addressLocality: "Arvi",
-        addressRegion: "Wardha, Maharashtra",
-        postalCode: "442201",
+        streetAddress: `${officeAddress.street}, ${officeAddress.landmark}`,
+        addressLocality: officeAddress.city,
+        addressRegion: `${officeAddress.district}, ${officeAddress.state}`,
+        postalCode: officeAddress.postalCode,
         addressCountry: "IN",
       },
-      areaServed: [
-        "Arvi, Maharashtra",
-        "Wardha, Maharashtra",
-        "Ashti, Maharashtra",
-        "Amravati, Maharashtra",
-      ],
+      areaServed: ["Arvi, Maharashtra", "Wardha, Maharashtra"],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",

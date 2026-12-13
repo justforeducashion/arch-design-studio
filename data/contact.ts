@@ -3,7 +3,7 @@ export const contactInfo = {
   address: {
     building: "Arch Design Studio",
     street: "Wardha Road",
-    landmark: "In front of Bus Depot",
+    landmark: "in front of Bus Depot",
     city: "Arvi",
     district: "Wardha",
     state: "Maharashtra",
@@ -55,7 +55,7 @@ export function getContactLinks(info: ContactInfo) {
 }
 
 export function getContactAddressLines(info: ContactInfo) {
-  return [info.address.building, info.address.street, info.address.landmark, `${info.address.city}, ${info.address.district}`, `${info.address.state} ${info.address.postalCode}`];
+  return [info.address.street, info.address.landmark, `${info.address.city}, ${info.address.district}`, `${info.address.state} ${info.address.postalCode}, India`];
 }
 
 export const contactLinks = getContactLinks(contactInfo);
