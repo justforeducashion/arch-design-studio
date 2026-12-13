@@ -39,8 +39,8 @@ export function ExpertiseCarousel({ services = defaultServices }: { services?: t
     <section className="expertise-section section-wrap" id="services" aria-labelledby="expertise-title">
       <div className="section-heading-row">
         <div>
-          <p className="eyebrow" data-reveal="fade-up">What we do</p>
-          <h2 id="expertise-title" data-reveal="fade-up" data-reveal-delay="1">Our Expertise<span className="heading-period">.</span></h2>
+          <p className="eyebrow">What we do</p>
+          <h2 id="expertise-title">Our Expertise<span className="heading-period">.</span></h2>
         </div>
         <div className="carousel-controls" aria-label="Service carousel controls">
           <button type="button" className="round-control" aria-label="Previous services" onClick={() => move(-1)}>
@@ -62,7 +62,7 @@ export function ExpertiseCarousel({ services = defaultServices }: { services?: t
         }}
       >
         {services.map((service, index) => (
-          <a className="service-card" key={service.title} href="#contact" aria-label={`${service.title}, enquire about this service`} data-reveal="fade-up" data-reveal-delay={String(index + 1)}>
+          <a className="service-card" key={service.title} href="#contact" aria-label={`${service.title}, enquire about this service`}>
             <span className="service-image-wrap">
               <Image src={service.image} alt={service.alt} width={720} height={520} sizes="(max-width: 780px) 78vw, (max-width: 1100px) 46vw, 24vw" loading="lazy" />
               <span className="service-index">0{index + 1}</span>
@@ -75,7 +75,7 @@ export function ExpertiseCarousel({ services = defaultServices }: { services?: t
           </a>
         ))}
       </div>
-      <div className="carousel-footnote" data-reveal="fade-in"><span className="carousel-line" />A considered approach at every scale</div>
+      <div className="carousel-footnote"><span className="carousel-line" />A considered approach at every scale</div>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import { asc, eq } from "drizzle-orm";
 import { contentItems } from "@/db/schema";
 import { db } from "@/lib/db";
@@ -18,7 +19,6 @@ type SiteContent = {
   statistics: Stat[];
   reasons: Reason[];
   contact: ContactInfo;
-  footerDescription: string;
   homepageOrder: string[];
 };
 
@@ -33,6 +33,14 @@ function fromRow<T>(row: Entry | undefined, fallback: T): T {
   return (row?.data ?? fallback) as T;
 }
 
+async function getPublishedContentRows(): Promise<Entry[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("public-site-content");
+
+  return db!.select().from(contentItems).where(eq(contentItems.isPublished, true)).orderBy(asc(contentItems.displayOrder), asc(contentItems.createdAt));
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   await connection();
 
@@ -44,7 +52,7 @@ export async function getSiteContent(): Promise<SiteContent> {
   let databaseAvailable = !db;
   try {
     if (db) {
-      rows = await db.select().from(contentItems).where(eq(contentItems.isPublished, true)).orderBy(asc(contentItems.displayOrder), asc(contentItems.createdAt));
+      rows = await getPublishedContentRows();
       databaseAvailable = true;
     }
   } catch {
@@ -59,12 +67,21 @@ export async function getSiteContent(): Promise<SiteContent> {
   const award = one("award", "architecture-education-milestone");
   const contact = one("contact", "studio-contact");
   const impact = one("website_setting", "impact-statistics");
-  const footer = one("website_setting", "footer");
   const sectionItems = records("homepage_section").filter((item) => typeof item.data.sectionId === "string").sort((a, b) => a.displayOrder - b.displayOrder);
 
   const loadedExpertise = records("expertise");
   const loadedProjects = records("project");
-  const contactData = fromRow(contact, defaultContact) as ContactInfo;
+  const storedContact = fromRow(contact, defaultContact) as Partial<ContactInfo>;
+  const contactData: ContactInfo = {
+    ...defaultContact,
+    ...storedContact,
+    studioName: storedContact.studioName || defaultContact.studioName,
+    address: { ...defaultContact.address, ...storedContact.address },
+    businessHours: { ...defaultContact.businessHours, ...storedContact.businessHours },
+    email: storedContact.email === "akbarkhan199602@gmail.com"
+      ? defaultContact.email
+      : storedContact.email || defaultContact.email,
+  };
   const founderData = founder ? {
     name: founder.title,
     description: founder.description,
@@ -81,7 +98,6 @@ export async function getSiteContent(): Promise<SiteContent> {
     statistics: Array.isArray(impact?.data.statistics) ? impact.data.statistics as Stat[] : [{ value: 6, suffix: "+", label: "YEARS IN PRACTICE" }, { value: 250, suffix: "+", label: "PROJECTS DELIVERED" }, { value: 5, suffix: "M+", label: "SQ. FT. CONSTRUCTED" }, { value: 1, suffix: "", label: "STATE OPERATING" }],
     reasons: records("why_choose_us").map((item) => ({ title: item.title, text: item.description })),
     contact: contactData,
-    footerDescription: footer?.description ?? "We bring ideas to life through thoughtful architecture, innovative design, and quality construction.",
     homepageOrder: sectionItems.map((item) => String(item.data.sectionId)),
   };
 }

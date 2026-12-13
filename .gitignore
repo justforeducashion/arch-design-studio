@@ -66,3 +66,4 @@ next-env.d.ts
 # Local visual verification artifacts
 /render-check*.png
 /reveal-check*.png
+vercel-production.env

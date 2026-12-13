@@ -54,9 +54,9 @@ export function ProjectsCarousel({ projects: projectItems = projects }: { projec
       >
         <div className="project-carousel-track">
           {projectItems.map((project) => (
-            <article className="project-carousel-card project-card" key={project.number} data-reveal="fade-up" data-reveal-delay={String((Number(project.number) - 1) % 3)}>
+            <article className="project-carousel-card project-card" key={project.number}>
               <div className="project-image-frame">
-                <Image src={project.image} alt={project.alt} fill sizes="(max-width: 700px) 86vw, (max-width: 1000px) 48vw, 32vw" loading="lazy" />
+                <Image src={project.image} alt={project.alt} fill sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 780px) calc((100vw - 62px) / 2), (max-width: 1100px) 48vw, 32vw" loading="lazy" />
                 <span className="project-number">{project.number} / 06</span>
               </div>
               <div className="project-meta"><span className="project-category">{project.category}</span></div>
@@ -65,7 +65,6 @@ export function ProjectsCarousel({ projects: projectItems = projects }: { projec
           ))}
         </div>
       </div>
-      <p className="sample-note">Illustrative sample projects — verified project information to be supplied.</p>
     </div>
   );
 }

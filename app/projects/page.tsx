@@ -1,15 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { projects } from "@/data/projects";
 import { getSiteContent } from "@/lib/public-content";
 
-export const instant = false;
-
-async function ProjectsPageContent() {
+export default async function ProjectsPage() {
   const content = await getSiteContent();
   const projectItems = content.projects.length ? content.projects : projects;
   return (
@@ -48,11 +45,7 @@ async function ProjectsPageContent() {
           ))}
         </div>
       </main>
-      <SiteFooter contactInfo={content.contact} description={content.footerDescription} />
+      <SiteFooter contactInfo={content.contact} />
     </>
   );
-}
-
-export default function ProjectsPage() {
-  return <Suspense fallback={null}><ProjectsPageContent /></Suspense>;
 }

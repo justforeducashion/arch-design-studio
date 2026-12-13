@@ -17,7 +17,7 @@ export function FounderSection({ founder = defaultFounder }: { founder?: typeof 
       <div className="founder-copy">
         <p className="eyebrow" data-reveal="slide-right">Meet the founder</p>
         <h2 id="founder-title" data-reveal="slide-right" data-reveal-delay="1">{founder.name}</h2>
-        <p className="founder-role" data-reveal="slide-right" data-reveal-delay="1">{founder.role.split("|").map((role, index) => <span key={role.trim()}>{index > 0 && <i />}{role.trim()}</span>)}</p>
+        <p className="founder-role" data-reveal="slide-right" data-reveal-delay="1">{founder.role.split("|").map((role, index) => <span key={role.trim()}>{index > 0 && <i aria-hidden="true" />}{role.trim()}</span>)}</p>
         <p className="founder-description" data-reveal="slide-right" data-reveal-delay="2">{founder.description}</p>
         <div className="founder-rule" data-reveal="fade-in" data-reveal-delay="2" />
         <div className="founder-credentials" aria-label="Founder areas of expertise">

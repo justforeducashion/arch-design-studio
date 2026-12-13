@@ -32,7 +32,6 @@ function Hero() {
           </a>
           <a className="button button-secondary" href="#services" data-reveal="fade-up" data-reveal-delay="4" data-reveal-trigger="load">Our Services</a>
         </div>
-        <div className="hero-note" data-reveal="fade-up" data-reveal-delay="5" data-reveal-trigger="load"><span /> Design-led. Detail-minded. Built to last.</div>
       </div>
       <div className="hero-visual" aria-label="Illustration of a contemporary institutional building" data-reveal="scale" data-reveal-delay="6" data-reveal-trigger="load">
         <div className="hero-image-frame">
@@ -72,7 +71,7 @@ async function HomeContent() {
         <WhyChooseUs reasons={content.reasons} />
         <ContactSection contactInfo={content.contact} />
       </main>
-      <SiteFooter contactInfo={content.contact} description={content.footerDescription} />
+      <SiteFooter contactInfo={content.contact} />
     </>
   );
 }

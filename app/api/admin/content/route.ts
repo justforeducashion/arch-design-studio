@@ -4,7 +4,7 @@ import { z } from "zod";
 import { contentItems, mediaAssets, projectImages } from "@/db/schema";
 import { getAdminSession, requireSameOrigin } from "@/lib/admin-auth";
 import { db } from "@/lib/db";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 const schema = z.object({
   type: z.enum(["about", "expertise", "service", "award", "project", "founder"]),
@@ -23,6 +23,7 @@ async function authorized(request: Request, mutation = false) {
 }
 
 function refresh() {
+  revalidateTag("public-site-content", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/projects");
   revalidatePath("/contact");

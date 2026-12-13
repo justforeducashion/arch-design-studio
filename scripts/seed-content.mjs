@@ -35,7 +35,7 @@ const entries = [
   },
   {
     type: "contact", slug: "studio-contact", title: "ARCH DESIGN STUDIO", description: "Studio contact details.", displayOrder: 0,
-    data: { address: { building: "Arch Design Studio", street: "Wardha Road", landmark: "In front of Bus Depot", city: "Arvi", district: "Wardha", state: "Maharashtra", postalCode: "442201" }, countryCallingCode: "91", phone: "9325302315", whatsapp: "9325302315", email: "akbarkhan199602@gmail.com", googleMapsUrl: "https://maps.app.goo.gl/ap6QRErMBdaKKJN49", businessHours: { days: "Monday – Sunday", hours: "10:00 AM – 9:00 PM" } },
+    data: { studioName: "Arch Design Studio", address: { building: "Arch Design Studio", street: "Wardha Road", landmark: "In front of Bus Depot", city: "Arvi", district: "Wardha", state: "Maharashtra", postalCode: "442201" }, countryCallingCode: "91", phone: "9325302315", whatsapp: "9325302315", email: "contact@archdesignstudio.works", googleMapsUrl: "https://maps.app.goo.gl/ap6QRErMBdaKKJN49", businessHours: { days: "Monday – Sunday", hours: "10:00 AM – 9:00 PM" } },
   },
   {
     type: "website_setting", slug: "impact-statistics", title: "Studio at a Glance", description: "Provisional studio figures.", displayOrder: 5,

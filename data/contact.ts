@@ -1,5 +1,5 @@
 export const contactInfo = {
-  studioName: "ARCH DESIGN STUDIO",
+  studioName: "Arch Design Studio",
   address: {
     building: "Arch Design Studio",
     street: "Wardha Road",
@@ -12,7 +12,7 @@ export const contactInfo = {
   countryCallingCode: "91",
   phone: "9325302315",
   whatsapp: "9325302315",
-  email: "akbarkhan199602@gmail.com",
+  email: "contact@archdesignstudio.works",
   googleMapsUrl: "https://maps.app.goo.gl/ap6QRErMBdaKKJN49",
   businessHours: {
     days: "Monday \u2013 Sunday",
@@ -20,7 +20,27 @@ export const contactInfo = {
   },
 } as const;
 
-export type ContactInfo = typeof contactInfo;
+export type ContactInfo = {
+  studioName: string;
+  address: {
+    building: string;
+    street: string;
+    landmark: string;
+    city: string;
+    district: string;
+    state: string;
+    postalCode: string;
+  };
+  countryCallingCode: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  googleMapsUrl: string;
+  businessHours: {
+    days: string;
+    hours: string;
+  };
+};
 
 export function getContactLinks(info: ContactInfo) {
   const phone = info.phone.replace(/\D/g, "");
