@@ -5,6 +5,14 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { projects } from "@/data/projects";
 import { getSiteContent } from "@/lib/public-content";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Projects",
+  "This portfolio page currently contains illustrative sample projects, not verified completed commissions. Confirmed project details will be added when available.",
+  "/projects",
+  { index: false, follow: true },
+);
 
 export default async function ProjectsPage() {
   const content = await getSiteContent();

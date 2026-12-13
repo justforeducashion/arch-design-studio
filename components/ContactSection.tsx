@@ -17,14 +17,23 @@ function WhatsAppIcon() {
   return <svg className="contact-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" /><path d="M9 8.5c.3 2.7 2.1 4.5 4.8 5" /></svg>;
 }
 
-export function ContactSection({ contactInfo = defaultContactInfo }: { contactInfo?: ContactInfo }) {
+export function ContactSection({
+  contactInfo = defaultContactInfo,
+  headingLevel = "h2",
+  headingText = "Visit the studio",
+}: {
+  contactInfo?: ContactInfo;
+  headingLevel?: "h1" | "h2";
+  headingText?: string;
+}) {
   const contactLinks = getContactLinks(contactInfo);
   const contactAddressLines = getContactAddressLines(contactInfo);
+  const Heading = headingLevel;
   return (
     <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
       <div className="contact-heading" data-reveal="fade-up">
         <p className="eyebrow">Contact</p>
-        <h2 id="contact-title">Visit the studio<span className="heading-period">.</span></h2>
+        <Heading id="contact-title">{headingText}<span className="heading-period">.</span></Heading>
       </div>
 
       <div className="contact-layout">

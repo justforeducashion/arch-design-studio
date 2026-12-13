@@ -10,6 +10,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { StudioImpactSection } from "@/components/StudioImpactSection";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { getSiteContent } from "@/lib/public-content";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Architecture & Engineering in Arvi",
+  "Arch Design Studio offers architecture and civil engineering in Arvi, Wardha, Maharashtra, along with government project and construction support services.",
+  "/",
+);
 
 export const instant = false;
 
@@ -23,8 +30,8 @@ function Hero() {
           <span className="hero-title-line"><span>Building</span> <span>Communities.</span></span>
         </h1>
         <p className="hero-description" data-reveal="fade-up" data-reveal-delay="2" data-reveal-trigger="load">
-          Thoughtful architecture and dependable engineering for the places
-          where people live, work and come together.
+          Based in Arvi, Wardha, Arch Design Studio offers thoughtful architecture
+          and dependable engineering for the places where people live, work and come together.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects" data-reveal="fade-up" data-reveal-delay="3" data-reveal-trigger="load">
