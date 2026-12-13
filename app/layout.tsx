@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <ScrollRevealObserver />
         {children}
+        <AnalyticsConsent />
       </body>
     </html>
   );

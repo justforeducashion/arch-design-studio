@@ -280,6 +280,16 @@ a.contact-detail:hover { color: var(--bronze-dark); }
 .footer-directions svg { width: 13px; height: 13px; }
 .footer-bottom { display: flex; min-height: 49px; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #4a4842; color: #aaa59b; font-size: 8px; letter-spacing: .035em; }
 .footer-bottom span:last-child { color: #c6beb2; font-size: 8px; }
+.footer-privacy-link { margin-left: 10px; padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.footer-privacy-link:hover, .footer-privacy-link:focus-visible { color: #fff; }
+.analytics-consent { position: fixed; z-index: 1000; right: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px)); padding: 19px; border: 1px solid #d5cec2; background: #fbfaf7; box-shadow: 0 12px 40px rgba(32, 29, 24, .2); color: var(--ink); }
+.analytics-consent h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+.analytics-consent p { margin: 0; color: #5f5b54; font-size: 11px; line-height: 1.65; }
+.analytics-consent-status { margin-top: 8px !important; color: #755b41 !important; }
+.analytics-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.analytics-consent-actions button { min-height: 36px; padding: 0 12px; border: 1px solid #927354; color: var(--ink); background: transparent; font-size: 10px; font-weight: 600; cursor: pointer; }
+.analytics-consent-actions button:first-child { color: #fff; background: #927354; }
+.analytics-consent-actions button:hover, .analytics-consent-actions button:focus-visible { border-color: #755b41; background: #755b41; color: #fff; }
 
 @media (max-width: 1100px) {
   .section-wrap, .header-inner { width: min(100% - 64px, 1200px); }
@@ -436,6 +446,7 @@ a.contact-detail:hover { color: var(--bronze-dark); }
   .footer-column-title { margin-bottom: 12px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding-top: 9px; padding-bottom: 9px; font-size: 7px; }
   .footer-bottom span:last-child { font-size: 7px; }
+  .analytics-consent { right: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

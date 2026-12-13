@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "@/components/icons";
+import { PrivacyChoicesButton } from "@/components/PrivacyChoicesButton";
 import { contactInfo as defaultContactInfo, getContactAddressLines, getContactLinks, type ContactInfo } from "@/data/contact";
 
 export function SiteFooter({ contactInfo = defaultContactInfo }: { contactInfo?: ContactInfo }) {
@@ -42,7 +43,7 @@ export function SiteFooter({ contactInfo = defaultContactInfo }: { contactInfo?:
       </div>
 
       <div className="footer-bottom section-wrap" data-reveal="fade-in">
-        <span>&copy; 2026 {contactInfo.studioName}. All Rights Reserved.</span>
+        <span>&copy; 2026 {contactInfo.studioName}. All Rights Reserved. <PrivacyChoicesButton /></span>
         <span>Designed with attention to detail.</span>
       </div>
     </footer>
